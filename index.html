@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emmanuel Indani Agele — Ingénieur & Chercheur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0D1B3E;
+    --navy-mid: #162850;
+    --navy-light: #1E3868;
+    --gold: #C9933A;
+    --gold-light: #E8B865;
+    --gold-pale: #F5E6CC;
+    --white: #FFFFFF;
+    --off-white: #F8F7F4;
+    --gray-light: #EEECe8;
+    --gray-mid: #9A9690;
+    --gray-dark: #4A4845;
+    --text: #1A1917;
+    --text-secondary: #5A5855;
+    --teal: #1A7A6E;
+    --teal-light: #E0F2EF;
+    --coral: #C04A2A;
+    --coral-light: #FAECE7;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    color: var(--text);
+    background: var(--off-white);
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2.5rem;
+    height: 56px;
+    border-bottom: 2px solid var(--gold);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold-light);
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 700;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+
+  /* HERO */
+  .hero {
+    background: var(--navy);
+    color: var(--white);
+    padding: 5rem 2.5rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 320px;
+    height: 320px;
+    border: 1px solid rgba(201,147,58,0.15);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 200px;
+    height: 200px;
+    border: 1px solid rgba(201,147,58,0.10);
+    border-radius: 50%;
+  }
+  .hero-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  .avatar-wrap {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    border: 3px solid var(--gold);
+    background: var(--navy-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.6rem;
+    color: var(--gold-light);
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.6rem;
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 0.5rem;
+    color: var(--white);
+  }
+  .hero-title {
+    font-size: 1rem;
+    color: var(--gold-light);
+    font-weight: 300;
+    margin-bottom: 1.2rem;
+    letter-spacing: 0.02em;
+  }
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 1.5rem;
+  }
+  .hero-tag {
+    font-size: 0.72rem;
+    padding: 4px 14px;
+    border-radius: 20px;
+    border: 1px solid rgba(201,147,58,0.4);
+    color: rgba(255,255,255,0.85);
+    background: rgba(201,147,58,0.08);
+    letter-spacing: 0.04em;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .hero-contacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+  }
+  .hero-contact-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.65);
+  }
+  .hero-contact-item span.dot {
+    color: var(--gold);
+    font-size: 0.65rem;
+  }
+
+  /* SECTIONS */
+  section { padding: 4rem 2.5rem; }
+  .container { max-width: 900px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 2rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 2px solid var(--gold-pale);
+  }
+
+  /* ABOUT */
+  .about-section { background: var(--white); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  .about-text p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+    line-height: 1.8;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .stat-card {
+    background: var(--off-white);
+    border-radius: 8px;
+    padding: 1.2rem;
+    border-left: 3px solid var(--gold);
+  }
+  .stat-n {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-l {
+    font-size: 0.72rem;
+    color: var(--gray-mid);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 700;
+  }
+
+  /* RESEARCH */
+  .research-section { background: var(--navy); color: var(--white); }
+  .research-section .section-title { color: var(--white); border-bottom-color: rgba(201,147,58,0.25); }
+  .research-intro {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 2rem;
+    max-width: 660px;
+    line-height: 1.8;
+  }
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 2rem;
+  }
+  .pillar {
+    background: var(--navy-light);
+    border: 1px solid rgba(201,147,58,0.2);
+    border-radius: 10px;
+    padding: 1.4rem;
+    transition: border-color 0.2s;
+  }
+  .pillar:hover { border-color: rgba(201,147,58,0.5); }
+  .pillar-code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--gold);
+    background: rgba(201,147,58,0.12);
+    padding: 3px 10px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-bottom: 10px;
+    letter-spacing: 0.06em;
+  }
+  .pillar h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+  .pillar p {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.6;
+  }
+  .framework-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(201,147,58,0.12);
+    border: 1px solid rgba(201,147,58,0.3);
+    border-radius: 8px;
+    padding: 0.8rem 1.2rem;
+  }
+  .framework-badge .fb-code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--gold-light);
+  }
+  .framework-badge .fb-desc {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.55);
+  }
+
+  /* EXPERIENCE */
+  .experience-section { background: var(--off-white); }
+  .timeline { display: flex; flex-direction: column; gap: 0; }
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 2rem;
+    padding: 1.8rem 0;
+    border-bottom: 1px solid var(--gray-light);
+    position: relative;
+  }
+  .timeline-item:last-child { border-bottom: none; }
+  .tl-date { font-size: 0.78rem; color: var(--gray-mid); font-weight: 700; padding-top: 4px; }
+  .tl-duration {
+    font-size: 0.68rem;
+    color: var(--white);
+    background: var(--navy);
+    padding: 2px 8px;
+    border-radius: 10px;
+    display: inline-block;
+    margin-top: 5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .tl-duration.current { background: var(--teal); }
+  .tl-org {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+  .tl-role {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .tl-bullets {
+    list-style: none;
+    padding: 0;
+  }
+  .tl-bullets li {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    padding: 3px 0 3px 14px;
+    position: relative;
+    line-height: 1.6;
+  }
+  .tl-bullets li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 12px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  /* EDUCATION */
+  .education-section { background: var(--white); }
+  .edu-grid { display: flex; flex-direction: column; gap: 16px; }
+  .edu-card {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 1.5rem;
+    align-items: start;
+    padding: 1.4rem;
+    background: var(--off-white);
+    border-radius: 10px;
+    border-left: 3px solid var(--gold);
+  }
+  .edu-year {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--gray-mid);
+    padding-top: 3px;
+  }
+  .edu-degree {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .edu-field {
+    font-size: 0.8rem;
+    color: var(--gold);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    margin-bottom: 3px;
+  }
+  .edu-institution { font-size: 0.8rem; color: var(--text-secondary); }
+
+  /* SKILLS */
+  .skills-section { background: var(--off-white); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .skill-group h3 {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .skill-item {
+    margin-bottom: 10px;
+  }
+  .skill-name {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+  }
+  .skill-level {
+    font-size: 0.68rem;
+    color: var(--gray-mid);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+  .skill-bar {
+    height: 3px;
+    background: var(--gray-light);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .skill-fill {
+    height: 100%;
+    background: var(--gold);
+    border-radius: 2px;
+  }
+
+  /* PROJECTS */
+  .projects-section { background: var(--white); }
+  .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .project-card {
+    background: var(--off-white);
+    border-radius: 10px;
+    padding: 1.5rem;
+    border: 1px solid var(--gray-light);
+    transition: border-color 0.2s;
+  }
+  .project-card:hover { border-color: var(--gold); }
+  .project-tag {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal);
+    background: var(--teal-light);
+    padding: 3px 10px;
+    border-radius: 10px;
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+  .project-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+  .project-desc {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  /* CERTIFICATIONS */
+  .certs-section { background: var(--off-white); }
+  .certs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .cert-item {
+    background: var(--white);
+    border: 1px solid var(--gray-light);
+    border-radius: 8px;
+    padding: 0.9rem 1rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .cert-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+  .cert-text {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+  }
+
+  /* LANGUES */
+  .langs-section { background: var(--white); }
+  .langs-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .lang-card {
+    text-align: center;
+    padding: 1.2rem 0.8rem;
+    border-radius: 10px;
+    background: var(--off-white);
+    border: 1px solid var(--gray-light);
+  }
+  .lang-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .lang-level {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+  }
+  .lang-native { color: var(--gold); }
+  .lang-courant { color: var(--teal); }
+  .lang-op { color: var(--navy-light); }
+  .lang-deb { color: var(--gray-mid); }
+
+  /* CONTACT */
+  .contact-section { background: var(--navy); color: var(--white); }
+  .contact-section .section-title { color: var(--white); border-bottom-color: rgba(201,147,58,0.25); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+  .contact-info p {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 1.5rem;
+    line-height: 1.8;
+  }
+  .contact-items { display: flex; flex-direction: column; gap: 12px; }
+  .contact-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    background: var(--navy-light);
+    border-radius: 8px;
+    border: 1px solid rgba(201,147,58,0.15);
+  }
+  .contact-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: rgba(201,147,58,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold-light);
+    font-size: 0.85rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .contact-detail p { font-size: 0.7rem; color: rgba(255,255,255,0.4); margin-bottom: 1px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; }
+  .contact-detail span { font-size: 0.88rem; color: var(--white); }
+  .profiles-grid { display: flex; flex-direction: column; gap: 10px; }
+  .profile-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: var(--navy-light);
+    border-radius: 8px;
+    border: 1px solid rgba(201,147,58,0.1);
+  }
+  .profile-name { font-size: 0.85rem; color: var(--white); font-weight: 700; }
+  .profile-status {
+    font-size: 0.68rem;
+    padding: 3px 10px;
+    border-radius: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .ps-create { background: rgba(201,147,58,0.2); color: var(--gold-light); }
+  .ps-ok { background: rgba(26,122,110,0.25); color: #6DE8D8; }
+
+  /* FOOTER */
+  footer {
+    background: #070F22;
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.06em;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 680px) {
+    .hero-inner { grid-template-columns: 1fr; text-align: center; }
+    .hero-tags { justify-content: center; }
+    .hero-contacts { justify-content: center; }
+    .about-grid, .skills-grid, .pillars-grid, .projects-grid, .langs-grid, .certs-grid, .contact-grid { grid-template-columns: 1fr; }
+    .timeline-item { grid-template-columns: 1fr; gap: 0.4rem; }
+    .edu-card { grid-template-columns: 1fr; }
+    nav { padding: 0 1rem; }
+    .nav-links { gap: 1rem; }
+    .nav-links a { font-size: 0.68rem; }
+    section { padding: 2.5rem 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <a href="#hero" class="nav-logo">EIA · Chercheur</a>
+  <ul class="nav-links">
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#research">Recherche</a></li>
+    <li><a href="#experience">Expérience</a></li>
+    <li><a href="#projects">Projets</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-inner">
+    <div class="avatar-wrap">EIA</div>
+    <div>
+      <p class="hero-eyebrow">Portfolio Académique &amp; Professionnel</p>
+      <h1 class="hero-name">Emmanuel<br>Indani Agele</h1>
+      <p class="hero-title">Ingénieur Civil en Génie Informatique &nbsp;·&nbsp; Expert MEAL &nbsp;·&nbsp; Assistant Universitaire</p>
+      <div class="hero-tags">
+        <span class="hero-tag">Cybersécurité &amp; IA</span>
+        <span class="hero-tag">C²ARF Framework</span>
+        <span class="hero-tag">Analyse des données</span>
+        <span class="hero-tag">Systèmes distribués</span>
+        <span class="hero-tag">Humanitarian Tech</span>
+      </div>
+      <div class="hero-contacts">
+        <span class="hero-contact-item"><span class="dot">●</span> indaniemmanuel999@gmail.com</span>
+        <span class="hero-contact-item"><span class="dot">●</span> +243 810 281 169</span>
+        <span class="hero-contact-item"><span class="dot">●</span> Mahagi, Ituri, RDC</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="container">
+    <p class="section-label">Profil</p>
+    <h2 class="section-title">Synthèse professionnelle</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          Ingénieur Civil en Génie Informatique diplômé de l'Université du Lac Albert de Mahagi (2025),
+          je combine une expertise technique approfondie en traitement de données, intelligence artificielle
+          et systèmes informatiques à plus de 5 ans d'expérience de terrain dans des contextes humanitaires
+          complexes en province de l'Ituri, RDC.
+        </p>
+        <p>
+          En tant qu'Assistant en Génie Informatique à l'Université du Lac Albert, je contribue à
+          l'encadrement des étudiants, à l'appui aux infrastructures informatiques et au développement
+          de la recherche locale en cybersécurité et IA. Mes travaux de recherche s'inscrivent dans
+          le cadre du framework C²ARF (Congo Cyber-AI Resilience Framework), visant à adresser
+          les vulnérabilités numériques spécifiques aux environnements affectés par les conflits.
+        </p>
+        <p>
+          Parallèlement, j'assure la direction technique de la Société Jardin Informatique et
+          Développement Technologique SAS et la responsabilité MEAL de l'ONG SOBDC, garantissant
+          l'intégrité des données et la fiabilité des systèmes d'information dans des environnements
+          à ressources contraintes.
+        </p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-n">5+</div>
+          <div class="stat-l">Années d'expérience</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-n">4</div>
+          <div class="stat-l">Pilliers C²ARF</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-n">10+</div>
+          <div class="stat-l">Certifications</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-n">3</div>
+          <div class="stat-l">Projets tech réalisés</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section class="research-section" id="research">
+  <div class="container">
+    <p class="section-label" style="color:var(--gold);">Recherche</p>
+    <h2 class="section-title">Framework C²ARF</h2>
+    <p class="research-intro">
+      Le <strong style="color:var(--gold-light);">Congo Cyber-AI Resilience Framework (C²ARF)</strong> est un cadre doctoral
+      de recherche en cybersécurité par l'intelligence artificielle, conçu pour répondre aux vulnérabilités
+      numériques spécifiques des écosystèmes numériques en contexte de conflit dans l'est de la RDC.
+      Il s'ancre dans le Code Numérique 2023 et le Plan National Numérique 2026–2030.
+    </p>
+    <div class="pillars-grid">
+      <div class="pillar">
+        <span class="pillar-code">INST-SHIELD</span>
+        <h3>Détection d'intrusion institutionnelle</h3>
+        <p>Systèmes IDS/IPS adaptatifs pour les universités et institutions publiques congolaises, optimisés pour les environnements à faibles ressources.</p>
+      </div>
+      <div class="pillar">
+        <span class="pillar-code">HUM-GUARD</span>
+        <h3>Protection des données humanitaires</h3>
+        <p>Mécanismes de sécurisation des données collectées dans les zones de conflit armé — préservation de l'intégrité des données de terrain.</p>
+      </div>
+      <div class="pillar">
+        <span class="pillar-code">FIN-DETECT</span>
+        <h3>Détection de fraude mobile money</h3>
+        <p>Modèles ML pour la détection d'anomalies dans les transactions de mobile money (M-Pesa) en contexte de faible connectivité.</p>
+      </div>
+      <div class="pillar">
+        <span class="pillar-code">SOCIO-SHIELD</span>
+        <h3>Détection de désinformation</h3>
+        <p>NLP appliqué à la détection de fausses informations sur les réseaux sociaux en contexte francophone et en langue swahili.</p>
+      </div>
+    </div>
+    <div class="framework-badge">
+      <span class="fb-code">C²ARF</span>
+      <span style="color:rgba(255,255,255,0.3);">|</span>
+      <div>
+        <p class="fb-desc">Recherche doctorale en cours · Université du Lac Albert de Mahagi · Ituri, RDC</p>
+        <p class="fb-desc">Ancré dans le Code Numérique DRC 2023 &amp; Plan National Numérique 2026–2030</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience-section" id="experience">
+  <div class="container">
+    <p class="section-label">Parcours</p>
+    <h2 class="section-title">Expérience professionnelle</h2>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div>
+          <div class="tl-date">Janv. 2025 – Actuel</div>
+          <div class="tl-duration current">Poste actuel</div>
+        </div>
+        <div>
+          <p class="tl-org">Université du Lac Albert · Mahagi</p>
+          <p class="tl-role">Assistant en Génie Informatique</p>
+          <ul class="tl-bullets">
+            <li>Appui aux activités académiques en informatique et encadrement technique des étudiants</li>
+            <li>Manipulation et administration des environnements serveurs</li>
+            <li>Appui aux infrastructures informatiques et réseaux de l'université</li>
+            <li>Contribution à la recherche locale en cybersécurité et IA (C²ARF)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div>
+          <div class="tl-date">Févr. 2024 – Actuel</div>
+          <div class="tl-duration current">Poste actuel</div>
+        </div>
+        <div>
+          <p class="tl-org">Société Jardin Informatique et Développement Technologique SAS · Mahagi</p>
+          <p class="tl-role">Président / Responsable IT</p>
+          <ul class="tl-bullets">
+            <li>Supervision des activités techniques et informatiques de la structure</li>
+            <li>Mise en place de solutions IT et conseil en systèmes informatiques</li>
+            <li>Maintenance et optimisation des équipements numériques</li>
+            <li>Gestion et suivi des services numériques</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div>
+          <div class="tl-date">Janv. 2022 – Actuel</div>
+          <div class="tl-duration current">4 ans et + </div>
+        </div>
+        <div>
+          <p class="tl-org">ONG SOBDC · Mahagi</p>
+          <p class="tl-role">Responsable Suivi &amp; Évaluation (MEAL)</p>
+          <ul class="tl-bullets">
+            <li>Monitoring rigoureux et vérification systématique des données de collecte</li>
+            <li>Gestion des indicateurs de performance et garantie de leur intégrité</li>
+            <li>Supervision des outils de collecte numérique (KoboToolbox, CommCare)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div>
+          <div class="tl-date">Janv. 2022 – Janv. 2024</div>
+          <div class="tl-duration">2 ans</div>
+        </div>
+        <div>
+          <p class="tl-org">ONG SOBDC · Mahagi</p>
+          <p class="tl-role">IT Support</p>
+          <ul class="tl-bullets">
+            <li>Gestion et maintenance du parc informatique — installation et configuration des postes Windows</li>
+            <li>Support technique aux utilisateurs et diagnostic des incidents matériels/logiciels</li>
+            <li>Participation à la sécurisation et sauvegarde des données</li>
+            <li>Gestion des outils bureautiques et collaboratifs (Microsoft 365, Active Directory)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div>
+          <div class="tl-date">Janv. 2021 – Janv. 2024</div>
+          <div class="tl-duration">3 ans</div>
+        </div>
+        <div>
+          <p class="tl-org">ONG WHH · Mahagi, Ituri</p>
+          <p class="tl-role">Superviseur / Consultant Terrain</p>
+          <ul class="tl-bullets">
+            <li>Supervision de la collecte de données pour l'étude de graduation — Projet Triple NEXUS (zones de santé de Rethy, Logo, Mahagi)</li>
+            <li>Pilotage de l'évaluation SMART Nutrition dans les zones de santé de Kambala et Rimba</li>
+            <li>Conduite de l'enquête satisfaction bénéficiaires SAFER-PACE avec ONG Mercy Corps (2023)</li>
+            <li>Formation des MCI pour la révision des fichiers électoraux CENI 2023</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="education-section" id="education">
+  <div class="container">
+    <p class="section-label">Formation</p>
+    <h2 class="section-title">Parcours académique</h2>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-year">2025</div>
+        <div>
+          <p class="edu-degree">Diplôme d'Ingénieur Civil</p>
+          <p class="edu-field">Génie Informatique</p>
+          <p class="edu-institution">Université du Lac Albert · Mahagi, RDC</p>
+        </div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">2019 – 2023</div>
+        <div>
+          <p class="edu-degree">Diplôme de Graduat</p>
+          <p class="edu-field">Sciences Appliquées (Polytechnique) · Génie Informatique</p>
+          <p class="edu-institution">Université du Lac Albert · Mahagi, RDC</p>
+        </div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">2012</div>
+        <div>
+          <p class="edu-degree">Diplôme d'État</p>
+          <p class="edu-field">Option Latin-Philosophie</p>
+          <p class="edu-institution">Institut WITSIRI</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills-section" id="skills">
+  <div class="container">
+    <p class="section-label">Compétences</p>
+    <h2 class="section-title">Expertise technique</h2>
+    <div class="skills-grid">
+
+      <div class="skill-group">
+        <h3>Données &amp; Analyse</h3>
+        <div class="skill-item">
+          <div class="skill-name"><span>Excel avancé</span><span class="skill-level">Avancé</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name"><span>Power BI</span><span class="skill-level">Opérationnel</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name"><span>SPSS</span><span class="skill-level">Avancé</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name"><span>Access</span><span class="skill-level">Avancé</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:78%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name"><span>Analyse des données</span><span class="skill-level">Expert</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <h3>Systèmes &amp; IT</h3>
+        <div class="skill-item">
+          <div class="skill-name"><span>Windows &amp; Linux</span><span class="skill-level">Opérationnel</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:72%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name"><span>Microsoft 365</span><span class="skill-level">Expert</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name"><span>Active Directory</span><span class="skill-level">Opérationnel</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:68%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name"><span>Sauvegarde &amp; sécurité des données</span><span class="skill-level">Expert</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name"><span>Gestion du parc informatique</span><span class="skill-level">Opérationnel</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <h3>Outils MEAL &amp; IA</h3>
+        <div class="skill-item">
+          <div class="skill-name"><span>KoboToolbox</span><span class="skill-level">Expert</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name"><span>CommCare</span><span class="skill-level">Opérationnel</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name"><span>IA &amp; Machine Learning</span><span class="skill-level">Opérationnel</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:65%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name"><span>Gestion digitale des plaintes</span><span class="skill-level">Expert</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:93%"></div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects-section" id="projects">
+  <div class="container">
+    <p class="section-label">Réalisations</p>
+    <h2 class="section-title">Projets personnels réalisés</h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <span class="project-tag">Application mobile · Fiscal</span>
+        <p class="project-title">Application de recensement et perception d'impôt IPM</p>
+        <p class="project-desc">Conception et développement d'une application numérique pour le recensement des contribuables et la gestion de la perception de l'Impôt sur le Minimum Mensuel (IPM) en territoire de Mahagi. Solution locale répondant à un besoin réel de digitalisation fiscale.</p>
+      </div>
+      <div class="project-card">
+        <span class="project-tag">Système embarqué · IoT · RFID</span>
+        <p class="project-title">Système RFID de contrôle d'accès universitaire</p>
+        <p class="project-desc">Conception d'un système de gestion d'accès basé sur la technologie RFID pour les salles de cours à l'Université du Lac Albert de Mahagi. Projet alliant hardware embarqué et logiciel de gestion, déployé en environnement réel.</p>
+      </div>
+      <div class="project-card">
+        <span class="project-tag">Développement Web</span>
+        <p class="project-title">Développement de sites web institutionnels</p>
+        <p class="project-desc">Conception et déploiement de plusieurs sites web pour des organisations et institutions locales, contribuant à leur présence numérique dans la région de l'Ituri, RDC.</p>
+      </div>
+      <div class="project-card" style="border: 2px solid var(--gold); background: #FFFBF4;">
+        <span class="project-tag" style="background: #FAEEDA; color: var(--gold);">Recherche doctorale · En cours</span>
+        <p class="project-title">C²ARF — Congo Cyber-AI Resilience Framework</p>
+        <p class="project-desc">Développement d'un framework doctoral en cybersécurité par l'IA, adressant les 4 pilliers critiques : INST-SHIELD, HUM-GUARD, FIN-DETECT et SOCIO-SHIELD. Ancré dans le contexte légal et opérationnel de la RDC.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="certs-section" id="certifications">
+  <div class="container">
+    <p class="section-label">Formations &amp; Certifications</p>
+    <h2 class="section-title">Certifications obtenues</h2>
+    <div class="certs-grid">
+      <div class="cert-item"><div class="cert-dot"></div><p class="cert-text">Suivi &amp; Évaluation (MEAL)</p></div>
+      <div class="cert-item"><div class="cert-dot"></div><p class="cert-text">Gestion des données</p></div>
+      <div class="cert-item"><div class="cert-dot"></div><p class="cert-text">Management des programmes et projets</p></div>
+      <div class="cert-item"><div class="cert-dot"></div><p class="cert-text">Analyse des données</p></div>
+      <div class="cert-item"><div class="cert-dot"></div><p class="cert-text">Gestion et analyse de conflit</p></div>
+      <div class="cert-item"><div class="cert-dot"></div><p class="cert-text">Protection transversale</p></div>
+      <div class="cert-item"><div class="cert-dot"></div><p class="cert-text">Protection contre la traite des personnes</p></div>
+      <div class="cert-item"><div class="cert-dot"></div><p class="cert-text">Promotion et protection des droits des citoyens</p></div>
+      <div class="cert-item"><div class="cert-dot"></div><p class="cert-text">Santé de reproduction familiale</p></div>
+      <div class="cert-item"><div class="cert-dot"></div><p class="cert-text">Sureté et sécurité</p></div>
+      <div class="cert-item"><div class="cert-dot"></div><p class="cert-text">Digitalisation des mécanismes de gestion des plaintes — OXFAM (2025)</p></div>
+      <div class="cert-item"><div class="cert-dot"></div><p class="cert-text">Digitalisation de l'action humanitaire — OXFAM/RIL, Kinshasa (2025)</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- LANGUES -->
+<section class="langs-section" id="langues">
+  <div class="container">
+    <p class="section-label">Langues</p>
+    <h2 class="section-title">Compétences linguistiques</h2>
+    <div class="langs-grid">
+      <div class="lang-card">
+        <p class="lang-name">Lingala</p>
+        <p class="lang-level lang-native">Langue maternelle</p>
+      </div>
+      <div class="lang-card">
+        <p class="lang-name">Français</p>
+        <p class="lang-level lang-courant">Courant</p>
+      </div>
+      <div class="lang-card">
+        <p class="lang-name">Swahili</p>
+        <p class="lang-level lang-op">Opérationnel</p>
+      </div>
+      <div class="lang-card">
+        <p class="lang-name">Anglais</p>
+        <p class="lang-level lang-op">Opérationnel</p>
+      </div>
+      <div class="lang-card">
+        <p class="lang-name">Espagnol</p>
+        <p class="lang-level lang-deb">Débutant</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <p class="section-label" style="color:var(--gold);">Contact</p>
+    <h2 class="section-title">Me contacter</h2>
+    <div class="contact-grid">
+      <div>
+        <div class="contact-info">
+          <p>Disponible pour des collaborations académiques, des partenariats de recherche, des consultations en systèmes informatiques et des opportunités de formation en Génie Informatique.</p>
+        </div>
+        <div class="contact-items">
+          <div class="contact-row">
+            <div class="contact-icon">@</div>
+            <div class="contact-detail">
+              <p>Email</p>
+              <span>indaniemmanuel999@gmail.com</span>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">T</div>
+            <div class="contact-detail">
+              <p>Téléphone / WhatsApp</p>
+              <span>+243 810 281 169</span>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">L</div>
+            <div class="contact-detail">
+              <p>Localisation</p>
+              <span>Avenue UNILAC/Q.GAMBA1 · Mahagi, Ituri, RDC</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.4);font-weight:700;margin-bottom:12px;">Profils académiques</p>
+        <div class="profiles-grid">
+          <div class="profile-row">
+            <span class="profile-name">ORCID</span>
+            <span class="profile-status ps-create">À créer sur orcid.org</span>
+          </div>
+          <div class="profile-row">
+            <span class="profile-name">Google Scholar</span>
+            <span class="profile-status ps-create">À créer</span>
+          </div>
+          <div class="profile-row">
+            <span class="profile-name">ResearchGate</span>
+            <span class="profile-status ps-create">À créer</span>
+          </div>
+          <div class="profile-row">
+            <span class="profile-name">Université du Lac Albert</span>
+            <span class="profile-status ps-ok">Affilié</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  &copy; 2026 · Emmanuel Indani Agele · Université du Lac Albert de Mahagi · Ituri, RDC
+</footer>
+
+</body>
+</html>
